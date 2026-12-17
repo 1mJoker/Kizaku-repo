@@ -1,0 +1,73 @@
+name: Build & Publish Kizaku .zaku Repository
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kizaku-repo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-zaku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Kizaku-repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Check repo icon files (warning only)
+        run: |
+          if [ ! -f "assets/media/repo-icon.png" ]; then
+            echo "::warning::No fallback repo icon image at assets/media/repo-icon.png"
+          fi
+          if [ -f "assets/media/repo-icon.mp4" ]; then
+            echo "Found repo icon video: $(stat -c%s assets/media/repo-icon.mp4) bytes"
+          fi
+
+      - name: Build .zaku providers and generate plugins.json
+        run: ./gradlew buildZakuRepo --no-daemon --stacktrace
+
+      - name: Stage GitHub Pages bundle
+        run: |
+          mkdir -p _site
+          cp repo.json plugins.json _site/
+          cp -r dist _site/dist
+          cp -r assets _site/assets
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    # Needs: GitHub repo -> Settings -> Pages -> Source = "GitHub Actions"
+    if: github.event_name != 'pull_request'
+    needs: build-zaku
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

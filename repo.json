@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "engine": "kizaku",
+  "extensionFormat": ".zaku",
+  "repoId": "com.kestrel.kizaku.official",
+  "name": "Kizaku Official Repository",
+  "description": "Official Kizaku .zaku provider repository for Kestrel with animated video & image repo icons.",
+  "manifestVersion": 1,
+  "pluginListUrl": "plugins.json",
+  "iconMedia": {
+    "videoUrl": "assets/media/repo-icon.mp4",
+    "imageUrl": "assets/media/repo-icon.png",
+    "loopVideo": true,
+    "muteByDefault": true,
+    "preferredShape": "squircle",
+    "maxDurationSeconds": 15
+  },
+  "bannerMedia": {
+    "videoUrl": "assets/media/repo-banner.mp4",
+    "imageUrl": "assets/media/repo-banner.png"
+  },
+  "developers": [
+    {
+      "id": "1mjoker",
+      "displayName": "1mjoker",
+      "handle": "1mjoker",
+      "role": "Repository Founder",
+      "profileMedia": {
+        "videoUrl": "assets/developers/1mjoker/profile.mp4",
+        "imageUrl": "assets/developers/1mjoker/profile.png",
+        "loopVideo": true,
+        "muteByDefault": true
+      },
+      "github": "https://github.com/1mjoker"
+    }
+  ]
+}
