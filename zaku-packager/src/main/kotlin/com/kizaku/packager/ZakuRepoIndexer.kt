@@ -45,6 +45,9 @@ fun main(args: Array<String>) {
                 addProperty("baseUrl", manifest.get("baseUrl").asString)
                 addProperty("language", manifest.get("language")?.asString ?: "en")
                 add("categories", manifest.getAsJsonArray("categories"))
+                if (manifest.has("tvTypes")) {
+                    add("tvTypes", manifest.getAsJsonArray("tvTypes"))
+                }
                 addProperty("entryClass", manifest.get("entryClass").asString)
                 addProperty("packageUrl", "dist/${zakuFile.name}")
                 addProperty("sha256", sha256Hex(zakuFile))

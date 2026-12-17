@@ -9,6 +9,7 @@
   "baseUrl": "https://gogoanime.buzz",
   "language": "en",
   "categories": ["Anime"],
+  "tvTypes": ["Anime"],
   "entryClass": "com.kizaku.providers.gogoanime.GogoAnimeProvider",
   "developerId": "1mjoker",
   "iconMedia": {

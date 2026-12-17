@@ -9,6 +9,7 @@
   "baseUrl": "https://4khdhub.lol",
   "language": "en",
   "categories": ["Movies", "Series", "4K UHD"],
+  "tvTypes": ["Movie", "TvSeries"],
   "entryClass": "com.kizaku.providers.fourkhdhub.FourKHDHubProvider",
   "developerId": "1mjoker",
   "iconMedia": {

@@ -6,7 +6,9 @@
   "name": "Kizaku Official Repository",
   "description": "Official Kizaku .zaku provider repository for Kestrel with animated video & image repo icons.",
   "manifestVersion": 1,
+  "iconUrl": "assets/media/repo-icon.png",
   "pluginListUrl": "plugins.json",
+  "pluginLists": ["plugins.json"],
   "iconMedia": {
     "videoUrl": "assets/media/repo-icon.mp4",
     "imageUrl": "assets/media/repo-icon.png",
